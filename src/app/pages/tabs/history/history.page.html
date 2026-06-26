@@ -1,0 +1,55 @@
+<ion-content>
+
+  <app-header title="Historial de pedidos"></app-header>
+
+  <div class="content">
+
+    <!-- 🔵 LOADING -->
+    <ion-row *ngIf="loading">
+      <ion-col size="12" *ngFor="let p of [1,1,1,1,1]">
+
+        <ion-card>
+          <ion-skeleton-text animated style="width: 60%"></ion-skeleton-text>
+          <ion-skeleton-text animated style="width: 40%"></ion-skeleton-text>
+          <ion-skeleton-text animated style="width: 80%"></ion-skeleton-text>
+        </ion-card>
+
+      </ion-col>
+    </ion-row>
+
+    <!-- 🔵 EMPTY STATE -->
+    <div *ngIf="orders.length === 0 && !loading" class="empty">
+
+      <ion-icon name="document-outline"></ion-icon>
+      <p>No tienes pedidos aún</p>
+
+    </div>
+
+    <!-- 🔵 LISTA DE PEDIDOS -->
+    <ion-card *ngFor="let order of orders">
+
+      <ion-card-header>
+        <ion-card-title>
+          {{ order.serviceName }}
+        </ion-card-title>
+
+        <ion-card-subtitle>
+          {{ order.category }} - {{ order.status }}
+        </ion-card-subtitle>
+      </ion-card-header>
+
+      <ion-card-content>
+
+        <p>📦 Peso: {{ order.weight }} {{ order.unit }}</p>
+        <p>💰 Total: S/ {{ order.total }}</p>
+        <p>📅 Recojo: {{ order.pickupDate }}</p>
+        <p>🚚 Entrega: {{ order.deliveryDate }}</p>
+        <p>⏰ Hora: {{ order.hour }}</p>
+
+      </ion-card-content>
+
+    </ion-card>
+
+  </div>
+
+</ion-content>

@@ -1,0 +1,71 @@
+<ion-content>
+
+  <app-header title="Servicios" [backButton]="'/tabs/home'">
+  </app-header>
+
+  <div class="content">
+
+    <!-- Buscador -->
+    <ion-searchbar placeholder="Buscar dirección">
+    </ion-searchbar>
+
+    <p class="detect-location">
+      Detectar mi ubicación
+    </p>
+
+    <!-- Título según si viene una categoría o no -->
+    <h2 *ngIf="category">
+      {{ category }}
+    </h2>
+
+    <h2 *ngIf="!category">
+      Precio
+    </h2>
+
+    <p>
+      Selecciona el tipo de servicio que deseas reservar.
+    </p>
+
+    <!-- Servicios en miniatura -->
+    <div class="services-grid">
+
+      <div class="service-card" *ngFor="let service of filteredServices" (click)="selectService(service)">
+
+        <div class="service-icon">
+          <ion-icon [name]="service.icon"></ion-icon>
+        </div>
+
+        <h3>{{ service.name }}</h3>
+
+        <p>
+          {{ service.description }}
+        </p>
+
+        <div class="tags" *ngIf="service.tags">
+          <span *ngFor="let tag of service.tags">
+            {{ tag }}
+          </span>
+        </div>
+
+        <small>
+          Precio: S/ {{ service.price }} por {{ service.unit }}
+        </small>
+
+      </div>
+
+    </div>
+    <!-- Botón para ver todos los servicios -->
+    <div class="ion-text-center ion-margin-top" *ngIf="category">
+
+      <ion-button fill="outline" shape="round" mode="ios" (click)="showAllServices()">
+        Ver todas las categorías
+      </ion-button>
+
+    </div>
+
+
+
+
+  </div>
+
+</ion-content>

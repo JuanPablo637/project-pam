@@ -1,0 +1,43 @@
+<ion-content>
+
+  <app-header title="Perfil"></app-header>
+
+  <div class="content ion-text-center">
+
+    <!-- AVATAR -->
+    <ion-icon class="avatar" name="person-circle-outline"></ion-icon>
+
+    <!-- USER INFO -->
+    <h2>{{ user.name }}</h2>
+    <div>{{ user.email }}</div>
+
+    <br>
+
+    <!-- BOTÓN CERRAR SESIÓN -->
+    <ion-button (click)="signOut()" shape="round" color="danger">
+      Cerrar sesión
+      <ion-icon slot="end" name="log-out-outline"></ion-icon>
+    </ion-button>
+
+    <br><br>
+
+    <!-- ACCIONES -->
+    <ion-list>
+
+      <!-- REPORTAR PROBLEMA -->
+      <ion-item button (click)="reportProblem()">
+        <ion-icon name="warning-outline" slot="start"></ion-icon>
+        <ion-label>Reportar un problema</ion-label>
+      </ion-item>
+
+      <!-- ELIMINAR CUENTA -->
+      <ion-item button color="danger" (click)="deleteAccount()">
+        <ion-icon name="trash-outline" slot="start"></ion-icon>
+        <ion-label>Eliminar cuenta</ion-label>
+      </ion-item>
+
+    </ion-list>
+
+  </div>
+
+</ion-content>

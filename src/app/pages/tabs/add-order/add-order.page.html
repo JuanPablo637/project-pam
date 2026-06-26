@@ -1,0 +1,225 @@
+<ion-content>
+
+  <app-header title="Reservar Pedido" [backButton]="backToSearch"></app-header>
+
+  <div class="content">
+
+    <h2>Cronograma</h2>
+
+    <!-- Servicio seleccionado -->
+    <ion-item class="selected-service" lines="none" *ngIf="selectedService">
+      <ion-icon name="chevron-down-outline" slot="start"></ion-icon>
+
+      <ion-label>
+        {{ selectedService.name }} - S/ {{ selectedService.price }} por {{ selectedService.unit }}
+      </ion-label>
+    </ion-item>
+
+    <!-- Si entra sin servicio -->
+    <ion-item class="selected-service" lines="none" *ngIf="!selectedService" routerLink="/tabs/search">
+      <ion-icon name="chevron-down-outline" slot="start"></ion-icon>
+
+      <ion-label>
+        Elegir entre las opciones
+      </ion-label>
+    </ion-item>
+
+    <!-- Elegir Servicio -->
+    <h3>Elegir Servicio</h3>
+
+    <div class="options-row">
+      <ion-button 
+        fill="outline" 
+        size="small"
+        [fill]="selectedCategory === 'Lavado' ? 'solid' : 'outline'"
+        (click)="selectCategory('Lavado')">
+        Lavar
+      </ion-button>
+
+      <ion-button 
+        fill="outline" 
+        size="small"
+        [fill]="selectedCategory === 'Planchado' ? 'solid' : 'outline'"
+        (click)="selectCategory('Planchado')">
+        Planchar
+      </ion-button>
+
+      <ion-button 
+        fill="outline" 
+        size="small"
+        [fill]="selectedCategory === 'Lavado al seco' ? 'solid' : 'outline'"
+        (click)="selectCategory('Lavado al seco')">
+        En seco
+      </ion-button>
+
+      <ion-button 
+        fill="outline" 
+        size="small"
+        [fill]="selectedCategory === 'Otros' ? 'solid' : 'outline'"
+        (click)="selectCategory('Otros')">
+        Otros
+      </ion-button>
+    </div>
+
+    <!-- Peso -->
+    <h3>Peso aproximado</h3>
+
+    <ion-item lines="none">
+      <ion-input
+        type="number"
+        placeholder="Ejemplo: 6"
+        [(ngModel)]="weight"
+        (ionInput)="calculateTotal()">
+      </ion-input>
+
+      <ion-label slot="end">
+        {{ selectedService?.unit || 'kg' }}
+      </ion-label>
+    </ion-item>
+
+    <!-- Fecha de Recogida -->
+    <h3>Fecha de Recogida</h3>
+
+    <div class="options-row">
+      <ion-button 
+        fill="outline" 
+        size="small"
+        [fill]="pickupDate === 'Hoy' ? 'solid' : 'outline'"
+        (click)="selectPickupDate('Hoy')">
+        Hoy
+      </ion-button>
+
+      <ion-button 
+        fill="outline" 
+        size="small"
+        [fill]="pickupDate === 'Mañana' ? 'solid' : 'outline'"
+        (click)="selectPickupDate('Mañana')">
+        Mañana
+      </ion-button>
+
+      <ion-button 
+        fill="outline" 
+        size="small"
+        [fill]="pickupDate === 'Sáb 3 Abr' ? 'solid' : 'outline'"
+        (click)="selectPickupDate('Sáb 3 Abr')">
+        Sáb 3 Abr
+      </ion-button>
+
+      <ion-button 
+        fill="outline" 
+        size="small"
+        [fill]="pickupDate === 'Dom 4 Abr' ? 'solid' : 'outline'"
+        (click)="selectPickupDate('Dom 4 Abr')">
+        Dom 4 Abr
+      </ion-button>
+    </div>
+
+    <!-- Fecha de Entrega -->
+    <h3>Fecha de Entrega</h3>
+
+    <div class="options-row">
+      <ion-button 
+        fill="outline" 
+        size="small"
+        [fill]="deliveryDate === 'Mañana' ? 'solid' : 'outline'"
+        (click)="selectDeliveryDate('Mañana')">
+        Mañana
+      </ion-button>
+
+      <ion-button 
+        fill="outline" 
+        size="small"
+        [fill]="deliveryDate === 'Sáb 3 Abr' ? 'solid' : 'outline'"
+        (click)="selectDeliveryDate('Sáb 3 Abr')">
+        Sáb 3 Abr
+      </ion-button>
+
+      <ion-button 
+        fill="outline" 
+        size="small"
+        [fill]="deliveryDate === 'Dom 4 Abr' ? 'solid' : 'outline'"
+        (click)="selectDeliveryDate('Dom 4 Abr')">
+        Dom 4 Abr
+      </ion-button>
+
+      <ion-button 
+        fill="outline" 
+        size="small"
+        [fill]="deliveryDate === 'Lun 5 Abr' ? 'solid' : 'outline'"
+        (click)="selectDeliveryDate('Lun 5 Abr')">
+        Lun 5 Abr
+      </ion-button>
+    </div>
+
+    <!-- Hora -->
+    <h3>Hora</h3>
+
+    <div class="options-row">
+      <ion-button 
+        fill="outline" 
+        size="small"
+        [fill]="hour === '9:00 AM' ? 'solid' : 'outline'"
+        (click)="selectHour('9:00 AM')">
+        9:00 AM
+      </ion-button>
+
+      <ion-button 
+        fill="outline" 
+        size="small"
+        [fill]="hour === '10:00 AM' ? 'solid' : 'outline'"
+        (click)="selectHour('10:00 AM')">
+        10:00 AM
+      </ion-button>
+
+      <ion-button 
+        fill="outline" 
+        size="small"
+        [fill]="hour === '11:00 AM' ? 'solid' : 'outline'"
+        (click)="selectHour('11:00 AM')">
+        11:00 AM
+      </ion-button>
+
+      <ion-button 
+        fill="outline" 
+        size="small"
+        [fill]="hour === '12:00 PM' ? 'solid' : 'outline'"
+        (click)="selectHour('12:00 PM')">
+        12:00 PM
+      </ion-button>
+    </div>
+
+    <!-- Cargar más -->
+    <div class="load-more" (click)="showMore = !showMore">
+      Cargar más
+    </div>
+
+    <!-- Detalles adicionales -->
+    <div *ngIf="showMore">
+
+      <h3>Detalles adicionales</h3>
+
+      <ion-item lines="none">
+        <ion-textarea
+          placeholder="Ejemplo: llamar 10 minutos antes, recibe un familiar, observaciones de la prenda, etc."
+          [(ngModel)]="details">
+        </ion-textarea>
+      </ion-item>
+
+    </div>
+
+    <!-- Total -->
+    <ion-card *ngIf="total > 0">
+      <ion-card-content>
+        <strong>Total estimado:</strong> S/ {{ total }}
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Confirmar -->
+  <ion-button expand="block" (click)="confirmOrder()" [disabled]="!canConfirmOrder()"
+    [color]="canConfirmOrder() ? 'primary' : 'medium'">
+    Confirmar pedido
+  </ion-button>
+
+  </div>
+
+</ion-content>

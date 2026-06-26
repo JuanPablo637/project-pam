@@ -1,0 +1,53 @@
+<ion-content>
+  <app-header title="Programa tu primer pedido"></app-header>
+
+  <div class="content">
+    
+    <!-- Servicios -->
+  <section class="services-section">
+    <h3>Servicios</h3>
+
+    <div class="services-container">
+
+      <div 
+        class="service-card"
+        *ngFor="let service of services"
+        (click)="openServiceModal(service)">
+
+        <ion-icon [name]="service.icon"></ion-icon>
+        <p>{{ service.name }}</p>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Recomendaciones -->
+  <section class="recommendations-section">
+    <h3>Recomendaciones para ti</h3>
+
+    <div class="recommendation-card">
+      <h4>Fabricio</h4>
+      <p>All Service | Free Pickup | 4.7 ⭐</p>
+
+      <div class="recommendation-actions">
+        <ion-button size="small">
+          Reservar
+        </ion-button>
+
+        <ion-button size="small" fill="outline">
+          Detalle
+        </ion-button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Banner promocional -->
+  <section class="promo-section">
+    <p>Entrega en 24h.</p>
+    <p>Mejor precio garantizado.</p>
+    <p>Hasta 15% de descuento en tu primera orden.</p>
+  </section>
+
+  </div>
+</ion-content>
