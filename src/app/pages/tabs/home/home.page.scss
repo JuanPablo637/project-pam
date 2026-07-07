@@ -1,28 +1,231 @@
-ion-card{
-    border-radius: 15px;
-    padding: 10px;
-    min-height: 200px;
-    border: 1px solid rgba(255, 255, 255, 0.451);
+.home-page {
+  --background: none;
+
+  background-image: url('/assets/img/login-hero.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  font-family: 'Nunito', sans-serif;
 }
 
-ion-card:hover{
+/* CONTENIDO GENERAL */
+.content {
+  min-height: 100%;
+  padding: 125px 28px 90px 28px;
 
-    cursor: pointer;
-    background: var(--ion-color-primary);
+  background: rgba(214, 239, 250, 0.55);
+  backdrop-filter: blur(1px);
+  -webkit-backdrop-filter: blur(1px);
 
-}
-.title{
-    font-size: 18px;
-    font-weight: bold;
-    padding-top: 10px; 
-    line-height:20px
-}
-
-.task-btn{
-    width: 130px;
+  font-family: 'Nunito', sans-serif;
 }
 
-.empty{
-    padding-top: 15vh;
+/* TÍTULOS */
+.services-section h3,
+.recommendations-section h3 {
+  margin: 0 0 18px 0;
 
+  font-family: 'Nunito', sans-serif;
+  font-size: 21px;
+  font-weight: 700;
+  color: #111111;
+}
+
+/* SECCIÓN SERVICIOS */
+.services-section {
+  margin-top: 18px;
+  margin-bottom: 34px;
+}
+
+/* GRID 2 X 2 */
+.services-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+
+  width: 100%;
+}
+
+/* TARJETAS DE SERVICIOS */
+.service-card {
+  height: 115px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  background: #2f9ed0;
+  border-radius: 14px;
+
+  box-shadow: 0px 6px 14px rgba(47, 158, 208, 0.35);
+
+  color: #ffffff;
+  cursor: pointer;
+
+  transition: 0.2s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-2px);
+  background: #238fbe;
+}
+
+.service-card ion-icon {
+  font-size: 36px;
+  color: #ffffff;
+  margin-bottom: 10px;
+}
+
+.service-card p {
+  margin: 0;
+
+  font-family: 'Nunito', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+/* RECOMENDACIONES */
+.recommendations-section {
+  margin-top: 10px;
+}
+
+.recommendation-card {
+  width: 100%;
+  min-height: 170px;
+
+  padding: 30px 24px;
+
+  background: rgba(187, 225, 241, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 14px;
+
+  box-shadow: 0px 8px 18px rgba(31, 120, 160, 0.18);
+
+  text-align: center;
+
+  position: relative;
+  overflow: hidden;
+}
+
+/* FIGURAS SUAVES */
+.recommendation-card::before {
+  content: "";
+  position: absolute;
+  top: -20px;
+  left: 45px;
+
+  width: 95px;
+  height: 95px;
+
+  background: rgba(255, 255, 255, 0.22);
+  clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+}
+
+.recommendation-card::after {
+  content: "";
+  position: absolute;
+  right: 20px;
+  bottom: 18px;
+
+  width: 80px;
+  height: 80px;
+
+  background: rgba(255, 255, 255, 0.18);
+  clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+}
+
+.recommendation-card h4 {
+  margin: 0 0 22px 0;
+
+  font-family: 'Nunito', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: #005bd8;
+
+  position: relative;
+  z-index: 2;
+}
+
+.recommendation-card p {
+  margin: 0 0 22px 0;
+
+  font-family: 'Nunito', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: #447cbd;
+
+  position: relative;
+  z-index: 2;
+}
+
+.recommendation-actions {
+  display: flex;
+  justify-content: center;
+  gap: 22px;
+
+  position: relative;
+  z-index: 2;
+}
+
+.recommendation-actions ion-button {
+  width: 94px;
+  height: 34px;
+
+  --background: #38a7d6;
+  --background-activated: #238fbe;
+  --background-hover: #38a7d6;
+
+  --color: #ffffff;
+  --border-radius: 8px;
+  --box-shadow: none;
+
+  font-family: 'Nunito', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+
+  text-transform: none;
+}
+
+.recommendation-actions ion-button[fill="outline"] {
+  --background: #38a7d6;
+  --color: #ffffff;
+  --border-color: transparent;
+  --border-width: 0;
+}
+
+/* BANNER PROMOCIONAL */
+.promo-section {
+  margin-top: 34px;
+
+  width: 100%;
+  padding: 18px 16px;
+
+  background: #35a6cf;
+  border-radius: 10px;
+
+  box-shadow: 0px 6px 14px rgba(47, 158, 208, 0.25);
+}
+
+.promo-section p {
+  margin: 0 0 9px 0;
+
+  font-family: 'Nunito', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.promo-section p:last-child {
+  margin-bottom: 0;
+}
+
+/* RESPONSIVE */
+@media (min-width: 769px) {
+  .content {
+    max-width: 430px;
+    margin: 0 auto;
+  }
 }

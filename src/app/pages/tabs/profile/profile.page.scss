@@ -1,6 +1,124 @@
-.avatar{
-  font-size: 120px;
+.profile-page {
+  --background: #ffffff;
+  font-family: 'Nunito', sans-serif;
 }
-ion-button {
-  margin-top: 50px;
+
+/* CONTENIDO */
+.content {
+  min-height: 100%;
+  padding: 120px 34px 100px 34px;
+
+  background: #ffffff;
+  font-family: 'Nunito', sans-serif;
+}
+
+/* USUARIO */
+.profile-user {
+  margin-bottom: 34px;
+}
+
+.avatar {
+  font-size: 115px;
+  color: #111111;
+  margin-bottom: 10px;
+}
+
+.profile-user h2 {
+  margin: 0 0 8px 0;
+
+  font-family: 'Nunito', sans-serif;
+  font-size: 21px;
+  font-weight: 700;
+  color: #111111;
+}
+
+.profile-user p {
+  margin: 0;
+
+  font-family: 'Nunito', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: #555555;
+}
+
+/* SECCIÓN */
+.profile-section {
+  margin-top: 28px;
+}
+
+.profile-section h3 {
+  margin: 0 0 12px 4px;
+
+  font-family: 'Nunito', sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  color: #111111;
+}
+
+/* CAJA DE OPCIONES */
+.profile-box {
+  background: #eeeeee;
+  border-radius: 5px;
+  overflow: hidden;
+
+  padding: 8px 0;
+}
+
+/* ITEMS */
+.profile-box ion-item {
+  --background: transparent;
+  --padding-start: 18px;
+  --inner-padding-end: 18px;
+  --min-height: 42px;
+
+  font-family: 'Nunito', sans-serif;
+}
+
+.profile-box ion-icon {
+  font-size: 22px;
+  color: #a8a8a8;
+  margin-right: 14px;
+}
+
+.profile-box ion-label {
+  font-family: 'Nunito', sans-serif;
+  font-size: 17px;
+  font-weight: 500;
+  color: #a8a8a8;
+}
+
+/* ELIMINAR CUENTA EN ROJO SUAVE */
+.profile-box ion-item:last-child ion-icon,
+.profile-box ion-item:last-child ion-label {
+  color: #ef4058;
+}
+
+/* BOTÓN CERRAR SESIÓN */
+.logout-btn {
+  width: 100%;
+  height: 48px;
+
+  margin: 42px auto 0 auto;
+
+  --background: #ffffff;
+  --background-hover: #eeeeee;
+  --background-activated: #eeeeee;
+
+  --color: #000000;
+  --border-radius: 24px;
+  --box-shadow: none;
+
+  font-family: 'Nunito', sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+
+  text-transform: none;
+}
+
+/* RESPONSIVE */
+@media (min-width: 769px) {
+  .content {
+    max-width: 420px;
+    margin: 0 auto;
+  }
 }

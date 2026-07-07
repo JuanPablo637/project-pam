@@ -2,6 +2,7 @@ import { Component, Input, OnInit } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
 import { ThemeService } from 'src/app/services/theme.service';
 import { UtilsService } from 'src/app/services/utils.service';
+import { ModalController } from '@ionic/angular';
 
 @Component({
   selector: 'app-header',
@@ -18,9 +19,9 @@ export class HeaderComponent implements OnInit {
 
   @Input() title: string;
   @Input() backButton: string;
-  @Input() isModal: boolean;
   @Input() color: String;
   @Input() centerTitle: boolean;
+  @Input() isModal: boolean = false;
 
   
 
@@ -29,7 +30,8 @@ export class HeaderComponent implements OnInit {
 
   constructor(
     private themeSvc: ThemeService,
-    private utilsSvc: UtilsService
+    private utilsSvc: UtilsService,
+     private modalCtrl: ModalController
   ) { }
 
   ngOnInit() {
@@ -45,5 +47,12 @@ export class HeaderComponent implements OnInit {
   dissmissModal() {
     this.utilsSvc.dismissModal()
   }
+
+  
+dismissModal() {
+  this.modalCtrl.dismiss();
+
+}
+
 
 }

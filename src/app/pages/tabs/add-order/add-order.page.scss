@@ -1,0 +1,213 @@
+.reserve-page {
+  --background: #ffffff;
+  font-family: 'Nunito', sans-serif;
+}
+
+/* CONTENIDO GENERAL */
+.content {
+  min-height: 100%;
+  padding: 50px 34px 100px 34px;
+
+  background: #ffffff;
+  font-family: 'Nunito', sans-serif;
+}
+
+/* TÍTULO PRINCIPAL */
+.content h2 {
+  margin: 0 0 18px 0;
+
+  font-family: 'Nunito', sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  color: #111111;
+}
+
+/* SUBTÍTULOS */
+.content h3 {
+  margin: 22px 0 14px 0;
+
+  font-family: 'Nunito', sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: #111111;
+}
+
+/* SERVICIO SELECCIONADO */
+.selected-service {
+  --background: #c6d8f0;
+  --border-radius: 7px;
+  --padding-start: 18px;
+  --inner-padding-end: 16px;
+  --min-height: 42px;
+
+  width: 100%;
+  margin-bottom: 20px;
+
+  border-radius: 7px;
+  font-family: 'Nunito', sans-serif;
+}
+
+.selected-service ion-icon {
+  color: #111111;
+  font-size: 18px;
+  margin-right: 14px;
+}
+
+.selected-service ion-label {
+  font-family: 'Nunito', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: #6b7280;
+}
+
+/* FILAS DE OPCIONES */
+.options-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  margin-bottom: 18px;
+}
+
+/* BOTONES PEQUEÑOS */
+.options-row ion-button {
+  height: 31px;
+  min-width: 62px;
+
+  margin: 0;
+
+  --border-radius: 9px;
+  --border-width: 1.3px;
+  --border-color: #168ac0;
+
+  --background: #ffffff;
+  --background-activated: #eaf7ff;
+  --background-hover: #eaf7ff;
+
+  --color: #111111;
+
+  --padding-start: 14px;
+  --padding-end: 14px;
+
+  --box-shadow: none;
+
+  font-family: 'Nunito', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+
+  text-transform: none;
+}
+
+/* BOTÓN SELECCIONADO */
+.options-row ion-button[fill="solid"] {
+  --background: #168ac0;
+  --background-activated: #0f77a8;
+  --background-hover: #168ac0;
+  --color: #ffffff;
+}
+
+/* INPUT PESO */
+ion-item {
+  --background: #ffffff;
+  --border-radius: 0;
+  --padding-start: 0;
+  --inner-padding-end: 0;
+  --inner-border-width: 0;
+  --min-height: 48px;
+
+  border-bottom: 1px solid #e0e0e0;
+
+  font-family: 'Nunito', sans-serif;
+}
+
+ion-input {
+  font-family: 'Nunito', sans-serif;
+  font-size: 14px;
+  color: #111111;
+}
+
+ion-input::part(native) {
+  padding-left: 0;
+}
+
+ion-label[slot="end"] {
+  font-family: 'Nunito', sans-serif;
+  font-size: 14px;
+  color: #111111;
+}
+
+/* CARGAR MÁS */
+.load-more {
+  text-align: center;
+
+  margin: 26px 0 24px 0;
+
+  font-family: 'Nunito', sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+
+  color: #111111;
+  cursor: pointer;
+}
+
+/* TEXTAREA */
+ion-textarea {
+  font-family: 'Nunito', sans-serif;
+  font-size: 14px;
+  color: #111111;
+}
+
+/* TOTAL */
+ion-card {
+  margin: 18px 0 20px 0;
+
+  border-radius: 12px;
+  box-shadow: none;
+
+  border: 1px solid #d8d8d8;
+  background: #f8fafc;
+
+  font-family: 'Nunito', sans-serif;
+}
+
+ion-card-content {
+  font-size: 14px;
+  color: #111111;
+}
+
+/* BOTÓN CONFIRMAR */
+.confirm-btn {
+  width: 100%;
+  height: 46px;
+
+
+  margin: 28px auto 0 auto;
+
+  --background: #ffffff;
+  --background-hover: #b3afaf;
+  --background-activated: #2f9ed0;
+
+  --color: #000000;
+  --border-radius: 7px;
+
+  --box-shadow: none;
+
+  font-family: 'Nunito', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+
+  text-transform: none;
+}
+
+/* BOTÓN DESACTIVADO */
+.confirm-btn[disabled] {
+  opacity: 0.55;
+}
+
+/* RESPONSIVE TABLET */
+@media (min-width: 769px) {
+  .content {
+    max-width: 420px;
+    margin: 0 auto;
+  }
+}

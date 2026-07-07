@@ -1,4 +1,4 @@
-<ion-content>
+<ion-content class="reserve-page">
 
   <app-header title="Reservar Pedido" [backButton]="backToSearch"></app-header>
 
@@ -29,7 +29,6 @@
 
     <div class="options-row">
       <ion-button 
-        fill="outline" 
         size="small"
         [fill]="selectedCategory === 'Lavado' ? 'solid' : 'outline'"
         (click)="selectCategory('Lavado')">
@@ -37,7 +36,6 @@
       </ion-button>
 
       <ion-button 
-        fill="outline" 
         size="small"
         [fill]="selectedCategory === 'Planchado' ? 'solid' : 'outline'"
         (click)="selectCategory('Planchado')">
@@ -45,7 +43,6 @@
       </ion-button>
 
       <ion-button 
-        fill="outline" 
         size="small"
         [fill]="selectedCategory === 'Lavado al seco' ? 'solid' : 'outline'"
         (click)="selectCategory('Lavado al seco')">
@@ -53,7 +50,6 @@
       </ion-button>
 
       <ion-button 
-        fill="outline" 
         size="small"
         [fill]="selectedCategory === 'Otros' ? 'solid' : 'outline'"
         (click)="selectCategory('Otros')">
@@ -64,7 +60,7 @@
     <!-- Peso -->
     <h3>Peso aproximado</h3>
 
-    <ion-item lines="none">
+    <ion-item class="weight-item" lines="none">
       <ion-input
         type="number"
         placeholder="Ejemplo: 6"
@@ -82,7 +78,6 @@
 
     <div class="options-row">
       <ion-button 
-        fill="outline" 
         size="small"
         [fill]="pickupDate === 'Hoy' ? 'solid' : 'outline'"
         (click)="selectPickupDate('Hoy')">
@@ -90,7 +85,6 @@
       </ion-button>
 
       <ion-button 
-        fill="outline" 
         size="small"
         [fill]="pickupDate === 'Mañana' ? 'solid' : 'outline'"
         (click)="selectPickupDate('Mañana')">
@@ -98,7 +92,6 @@
       </ion-button>
 
       <ion-button 
-        fill="outline" 
         size="small"
         [fill]="pickupDate === 'Sáb 3 Abr' ? 'solid' : 'outline'"
         (click)="selectPickupDate('Sáb 3 Abr')">
@@ -106,7 +99,6 @@
       </ion-button>
 
       <ion-button 
-        fill="outline" 
         size="small"
         [fill]="pickupDate === 'Dom 4 Abr' ? 'solid' : 'outline'"
         (click)="selectPickupDate('Dom 4 Abr')">
@@ -119,7 +111,6 @@
 
     <div class="options-row">
       <ion-button 
-        fill="outline" 
         size="small"
         [fill]="deliveryDate === 'Mañana' ? 'solid' : 'outline'"
         (click)="selectDeliveryDate('Mañana')">
@@ -127,7 +118,6 @@
       </ion-button>
 
       <ion-button 
-        fill="outline" 
         size="small"
         [fill]="deliveryDate === 'Sáb 3 Abr' ? 'solid' : 'outline'"
         (click)="selectDeliveryDate('Sáb 3 Abr')">
@@ -135,7 +125,6 @@
       </ion-button>
 
       <ion-button 
-        fill="outline" 
         size="small"
         [fill]="deliveryDate === 'Dom 4 Abr' ? 'solid' : 'outline'"
         (click)="selectDeliveryDate('Dom 4 Abr')">
@@ -143,7 +132,6 @@
       </ion-button>
 
       <ion-button 
-        fill="outline" 
         size="small"
         [fill]="deliveryDate === 'Lun 5 Abr' ? 'solid' : 'outline'"
         (click)="selectDeliveryDate('Lun 5 Abr')">
@@ -156,7 +144,6 @@
 
     <div class="options-row">
       <ion-button 
-        fill="outline" 
         size="small"
         [fill]="hour === '9:00 AM' ? 'solid' : 'outline'"
         (click)="selectHour('9:00 AM')">
@@ -164,7 +151,6 @@
       </ion-button>
 
       <ion-button 
-        fill="outline" 
         size="small"
         [fill]="hour === '10:00 AM' ? 'solid' : 'outline'"
         (click)="selectHour('10:00 AM')">
@@ -172,7 +158,6 @@
       </ion-button>
 
       <ion-button 
-        fill="outline" 
         size="small"
         [fill]="hour === '11:00 AM' ? 'solid' : 'outline'"
         (click)="selectHour('11:00 AM')">
@@ -180,7 +165,6 @@
       </ion-button>
 
       <ion-button 
-        fill="outline" 
         size="small"
         [fill]="hour === '12:00 PM' ? 'solid' : 'outline'"
         (click)="selectHour('12:00 PM')">
@@ -194,11 +178,11 @@
     </div>
 
     <!-- Detalles adicionales -->
-    <div *ngIf="showMore">
+    <div *ngIf="showMore" class="more-details">
 
       <h3>Detalles adicionales</h3>
 
-      <ion-item lines="none">
+      <ion-item class="details-item" lines="none">
         <ion-textarea
           placeholder="Ejemplo: llamar 10 minutos antes, recibe un familiar, observaciones de la prenda, etc."
           [(ngModel)]="details">
@@ -208,17 +192,21 @@
     </div>
 
     <!-- Total -->
-    <ion-card *ngIf="total > 0">
+    <ion-card class="total-card" *ngIf="total > 0">
       <ion-card-content>
         <strong>Total estimado:</strong> S/ {{ total }}
       </ion-card-content>
     </ion-card>
 
     <!-- Confirmar -->
-  <ion-button expand="block" (click)="confirmOrder()" [disabled]="!canConfirmOrder()"
-    [color]="canConfirmOrder() ? 'primary' : 'medium'">
-    Confirmar pedido
-  </ion-button>
+    <ion-button 
+      class="confirm-btn"
+      expand="block" 
+      (click)="confirmOrder()" 
+      [disabled]="!canConfirmOrder()">
+      
+      Confirmar el pedido
+    </ion-button>
 
   </div>
 

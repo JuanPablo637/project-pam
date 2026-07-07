@@ -1,46 +1,56 @@
-<ion-content>
-  <app-header></app-header>
-  <app-logo></app-logo>
+<ion-content class="welcome">
 
-  <h2 class="ion-text-center ion-no-margin">Login</h2>
+  <app-header backButton="welcome-login"></app-header>
 
-  <div class="content">
+  <ion-content class="content-card">
+    <div class="card">
 
-    <div class="d-flex-center">
+      <form (keyup.enter)="submit()" (ngSubmit)="submit()" class="form-login ion-text-center">
 
-      <form (keyup.enter)= "submit()" (ngSubmit)="submit()" class="ion-text-center">
-       
-        <!--Input Email-->
+        <div class="title-login">
+          <h2>Inicia sesión</h2>
+        </div>
+
+        <!-- Input Email -->
         <app-custom-input autocomplete="email" [control]="form.controls.email" type="email" label="Correo"
-        icon="mail-outline"></app-custom-input>
+          icon="mail-outline">
+        </app-custom-input>
+
         <div class="validators" *ngIf="form.controls.email.errors && form.controls.email.dirty">
           <div *ngIf="form.controls.email.errors?.['required']">Ingresa Tu Email</div>
           <div *ngIf="form.controls.email.errors?.['email']">Ingresa un Email Valido</div>
         </div>
 
-        <!--Input Password-->
+        <!-- Input Password -->
         <app-custom-input [control]="form.controls.password" type="password" label="Contraseña"
-        icon="lock-closed-outline"></app-custom-input>
+          icon="lock-closed-outline">
+        </app-custom-input>
+
         <div class="validators" *ngIf="form.controls.password.errors && form.controls.password.dirty">
           <div *ngIf="form.controls.password.errors?.['required']">Ingresa Tu Contraseña</div>
         </div>
 
-        <ion-button class="ion-margin-vertical" [disabled]="form.invalid" type="submit" shape="round">
+        <ion-button class="btn-access ion-margin-vertical" [disabled]="form.invalid" type="submit" shape="round">
           Acceder
           <ion-icon slot="end" name="log-in-outline"></ion-icon>
         </ion-button>
 
+        <div class="or-line">
+          <span></span>
+          <p>o</p>
+          <span></span>
+        </div>
+
         <div class="sing-up">
-          <div>¿No tienes cuenta?</div>
-          <ion-button routerLink="sign-up" class="ion-margin-vertical" shape="round">
+          
+          <ion-button routerLink="sign-up" class="btn-register ion-margin-vertical" shape="round">
             Regístrate
             <ion-icon slot="end" name="person-add-outline"></ion-icon>
-          </ion-button>     
+          </ion-button>
         </div>
 
       </form>
 
-</div>
-
-  </div>
+    </div>
+  </ion-content>
 </ion-content>

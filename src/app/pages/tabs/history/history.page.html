@@ -1,21 +1,24 @@
-<ion-content>
+<ion-content class="history-page">
 
-  <app-header title="Historial de pedidos"></app-header>
+  <app-header title="Historial de pedidos" [backButton]="'/tabs/home'"></app-header>
 
   <div class="content">
 
+    <h2 class="history-title">Historial de Pedidos</h2>
+
     <!-- 🔵 LOADING -->
-    <ion-row *ngIf="loading">
-      <ion-col size="12" *ngFor="let p of [1,1,1,1,1]">
+    <div *ngIf="loading" class="loading-list">
 
-        <ion-card>
-          <ion-skeleton-text animated style="width: 60%"></ion-skeleton-text>
-          <ion-skeleton-text animated style="width: 40%"></ion-skeleton-text>
-          <ion-skeleton-text animated style="width: 80%"></ion-skeleton-text>
-        </ion-card>
+      <ion-card class="history-card skeleton-card" *ngFor="let p of [1,1,1,1,1]">
+        <ion-card-content>
+          <ion-skeleton-text animated class="sk-title"></ion-skeleton-text>
+          <ion-skeleton-text animated class="sk-subtitle"></ion-skeleton-text>
+          <ion-skeleton-text animated class="sk-line"></ion-skeleton-text>
+          <ion-skeleton-text animated class="sk-btn"></ion-skeleton-text>
+        </ion-card-content>
+      </ion-card>
 
-      </ion-col>
-    </ion-row>
+    </div>
 
     <!-- 🔵 EMPTY STATE -->
     <div *ngIf="orders.length === 0 && !loading" class="empty">
@@ -26,25 +29,56 @@
     </div>
 
     <!-- 🔵 LISTA DE PEDIDOS -->
-    <ion-card *ngFor="let order of orders">
+    <ion-card class="history-card" *ngFor="let order of orders">
 
       <ion-card-header>
-        <ion-card-title>
-          {{ order.serviceName }}
-        </ion-card-title>
 
-        <ion-card-subtitle>
-          {{ order.category }} - {{ order.status }}
-        </ion-card-subtitle>
+        <div class="card-top">
+
+          <div>
+            <ion-card-title>
+              {{ order.serviceName }}
+            </ion-card-title>
+
+            <ion-card-subtitle>
+              {{ order.category }} - {{ order.status }}
+            </ion-card-subtitle>
+          </div>
+
+          <span class="status-chip">
+            {{ order.status }}
+          </span>
+
+        </div>
+
       </ion-card-header>
 
       <ion-card-content>
 
-        <p>📦 Peso: {{ order.weight }} {{ order.unit }}</p>
-        <p>💰 Total: S/ {{ order.total }}</p>
-        <p>📅 Recojo: {{ order.pickupDate }}</p>
-        <p>🚚 Entrega: {{ order.deliveryDate }}</p>
-        <p>⏰ Hora: {{ order.hour }}</p>
+        <div class="order-main">
+          <span>{{ order.category }}</span>
+          <strong>|</strong>
+          <span>{{ order.weight }} {{ order.unit }}</span>
+          <strong>|</strong>
+          <span>{{ order.pickupDate }}</span>
+        </div>
+
+        <div class="order-details">
+          <p>📦 Peso: {{ order.weight }} {{ order.unit }}</p>
+          <p>💰 Total: S/ {{ order.total }}</p>
+          <p>📅 Recojo: {{ order.pickupDate }}</p>
+          <p>🚚 Entrega: {{ order.deliveryDate }}</p>
+          <p>⏰ Hora: {{ order.hour }}</p>
+        </div>
+
+        <div class="history-actions">
+          <ion-button 
+            size="small" 
+            class="repeat-btn" 
+            routerLink="/tabs/home">
+            Reservar de Nuevo
+          </ion-button>
+        </div>
 
       </ion-card-content>
 

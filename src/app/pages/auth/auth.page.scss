@@ -1,15 +1,375 @@
-.sing-up{
-    padding: 50px;
+/* FONDO GENERAL */
+.welcome {
+  --background: none;
+
+  background-image: url('/assets/img/login-hero.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  font-family: 'Nunito', sans-serif;
 }
 
+.logo {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  z-index: 20;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin: 0;
+  padding: 0;
+
+  animation: breatheLogo 2.4s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.logo img {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+}
+
+/* EFECTO LATIDO / RESPIRACIÓN */
+@keyframes breatheLogo {
+  0% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.06);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+
+/* SEGUNDO ION-CONTENT */
+.content-card {
+  --background: transparent;
+  height: 100%;
+  font-family: 'Nunito', sans-serif;
+}
+
+/* CARD BLANCA INFERIOR */
+.card {
+  background: #ffffff;
+  border-radius: 30px 30px 0 0;
+  padding: 28px 20px 28px 20px;
+  width: 100%;
+
+  /* ESTA ALTURA HACE QUE SUBA MÁS */
+  min-height: 75%;
+
+  border-top: 1.5px solid #e6e6e6;
+  border-left: 1.5px solid #e6e6e6;
+  border-right: 1.5px solid #e6e6e6;
+
+  box-shadow: 0px -5px 25px rgba(0, 0, 0, 0.12);
+
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  z-index: 2;
+
+  font-family: 'Nunito', sans-serif;
+}
+
+/* TÍTULO */
+.card h2 {
+  font-family: 'Nunito', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  text-align: center;
+  margin: 0 0 34px 0;
+  color: #000000;
+}
+
+
+/* CONTENEDOR DEL TÍTULO */
+.title-login {
+  text-align: center;
+  margin: 10px 0 34px 0;
+}
+
+.title-login h2 {
+  font-family: 'Nunito', sans-serif;
+  font-size: 18px; /* aquí cambias el tamaño */
+  font-weight: 600;
+  color: #000000;
+  margin: 0;
+}
+
+/* BOTONES GENERALES */
 ion-button {
-    width: 170px;
+  font-family: 'Nunito', sans-serif;
+  text-transform: none;
 }
 
-@media (min-width: 769px){
+/* BOTONES SOCIALES */
+.social-btn {
+  --background: #ffffff;
+  --background-hover: #ffffff;
+  --background-activated: #f7f7f7;
+  --color: #000000;
+  --border-radius: 10px;
+  --box-shadow: none;
+  --padding-start: 0;
+  --padding-end: 0;
 
-    form{
-        width: 500px;
-        padding:  50px 10px;
-    }
+  width: 88%;
+  height: 52px;
+  margin: 0 auto 8px auto;
+
+  border: 1.4px solid #d4d4d4;
+  border-radius: 10px;
+
+  font-family: 'Nunito', sans-serif;
+  text-transform: none;
+}
+
+/* CONTENIDO INTERNO REAL DEL ION-BUTTON */
+.social-btn::part(native) {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  padding: 0 20px;
+}
+
+/* TEXTO DE LOS BOTONES */
+.social-btn span {
+  color: #000000;
+  font-family: 'Nunito', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  margin-left: 18px;
+}
+
+/* ICONOS IONIC */
+.social-btn ion-icon {
+  font-size: 22px;
+  width: 24px;
+  min-width: 24px;
+  margin: 0;
+}
+
+/* LOGO GOOGLE EN IMAGEN */
+.social-logo {
+  width: 22px;
+  height: 22px;
+  min-width: 24px;
+  object-fit: contain;
+  margin: 0;
+}
+
+/* COLORES DE ICONOS */
+.apple ion-icon {
+  color: #000000;
+}
+
+.facebook ion-icon {
+  color: #1877f2;
+  transform: translateX(10px);
+}
+
+.email ion-icon {
+  color: #000000;
+}
+
+/* TEXTO GUEST */
+.guest {
+  text-align: center;
+  margin-top: 24px;
+  margin-bottom: 0;
+
+  font-family: 'Nunito', sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  color: #8a8a8a;
+}
+
+/* POLITICAS DE PRIVACIDAD  */
+.guest1 {
+  text-align: center;
+  margin-top: 26px;
+  margin-bottom: 0;
+
+  font-family: 'Nunito', sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.7;
+
+  color: #a8a8a8;
+  padding: 0 28px;
+}
+
+.guest1 a {
+  color: #5d9bff;
+  text-decoration: none;
+  font-weight: 400;
+}
+
+
+/* LINEA DEL SEPARADOR OR  */
+.or-line {
+  width: 70%;
+  margin: 14px auto 14px auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-family: 'Nunito', sans-serif;
+}
+
+.or-line span {
+  flex: 1;
+  height: 1px;
+  background: #d8d8d8;
+}
+
+.or-line p {
+  margin: 0 18px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #777777;
+}
+
+
+
+/* FORMULARIO LOGIN */
+.form-login {
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 10px;
+
+  font-family: 'Nunito', sans-serif;
+}
+
+/* TÍTULO LOGIN */
+.title-login {
+  text-align: center;
+  margin: 10px 0 34px 0;
+}
+
+.title-login h2 {
+  font-family: 'Nunito', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: #1f2933;
+  margin: 0;
+}
+
+/* INPUTS DEL CUSTOM INPUT */
+::ng-deep app-custom-input ion-item {
+  --background: #ffffff;
+  --inner-border-width: 0;
+  --border-width: 0;
+
+  width: 88%;
+  min-height: 56px;
+
+  margin: 0 auto 14px auto;
+
+  border: 1.4px solid #d8d8d8;
+  border-radius: 12px;
+
+  box-shadow: none;
+  font-family: 'Nunito', sans-serif;
+}
+
+/* ICONOS DE LOS INPUTS */
+::ng-deep app-custom-input ion-icon {
+  color: #000000;
+  font-size: 22px;
+}
+
+/* TEXTO DEL INPUT */
+::ng-deep app-custom-input ion-input {
+  font-family: 'Nunito', sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  color: #2f2f2f;
+}
+
+/* VALIDADORES */
+.validators {
+  width: 88%;
+  margin: -6px auto 10px auto;
+
+  text-align: left;
+  font-family: 'Nunito', sans-serif;
+  font-size: 12px;
+  color: #e74c3c;
+}
+
+/* BOTÓN ACCEDER */
+.btn-access {
+  width: 170px;
+  height: 44px;
+
+  margin: 22px auto 24px auto;
+
+  --background: #ffffff;
+  --background-activated: #1f6fd6;
+  --background-hover: #2f80ed;
+  --color: #000000;
+  --border-radius: 24px;
+  --box-shadow: 0px 6px 14px rgba(47, 128, 237, 0.35);
+  font-family: 'Nunito', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: none;
+}
+/* BOTÓN DESACTIVADO */
+.btn-access[disabled] {
+  opacity: 0.55;
+}
+/* SEPARADOR */
+.or-line {
+  width: 70%;
+  margin: 20px auto 20px auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Nunito', sans-serif;
+}
+.or-line span {
+  flex: 1;
+  height: 1px;
+  background: #d8d8d8;
+}
+.or-line p {
+  margin: 0 18px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #777777;
+}
+/* BOTÓN REGÍSTRATE */
+.btn-register {
+  width: 170px;
+  height: 44px;
+  margin: 0 auto;
+  --background: #ffffff;
+  --background-activated: #f5f8ff;
+  --background-hover: #ffffff;
+  --color: #000000;
+  --border-radius: 24px;
+  --box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.12);
+  border: 1.3px solid #8fb8ff;
+  border-radius: 24px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: none;
+}
+/* CONTENEDOR REGISTRO */
+.sing-up {
+  padding: 0;
+  margin-top: 8px;
 }

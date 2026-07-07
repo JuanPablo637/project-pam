@@ -1,38 +1,32 @@
-<ion-content color="light">
+<ion-content class="service-modal">
 
   <app-header 
+
+
+    backButton="/tabs/home"
     color="light" 
     [centerTitle]="true" 
     [isModal]="true" 
     [title]="service ? service.name : 'Detalle del Servicio'">
   </app-header>
 
-  <!-- Imagen o icono del servicio -->
-  <div class="ion-text-center ion-margin-top">
-    <ion-icon 
-      [name]="service?.icon" 
-      style="font-size: 60px; color: #168ac0;">
-    </ion-icon>
-  </div>
+  <div class="service-hero">
+    <div class="service-icon">
+      <ion-icon [name]="service?.icon"></ion-icon>
+    </div>
 
-  <!-- Nombre del servicio -->
-  <div class="ion-padding">
-    <h2 class="ion-text-center">
-      {{ service?.name }}
-    </h2>
+    <h2>{{ service?.name }}</h2>
 
-    <!-- Descripción -->
-    <p class="ion-text-center">
+    <p>
       {{ service?.description }}
     </p>
   </div>
 
-  <!-- Información del servicio -->
   <ion-item class="item-header" lines="none">
     <ion-label>Información del servicio</ion-label>
   </ion-item>
 
-  <ion-list>
+  <ion-list class="info-list">
 
     <ion-item lines="none">
       <ion-icon name="checkmark-circle-outline" slot="start" color="success"></ion-icon>
@@ -57,12 +51,11 @@
 
   </ion-list>
 
-  <!-- Beneficios -->
   <ion-item class="item-header" lines="none">
     <ion-label>Beneficios</ion-label>
   </ion-item>
 
-  <ion-list>
+  <ion-list class="info-list">
 
     <ion-item lines="none">
       <ion-icon name="sparkles-outline" slot="start" color="primary"></ion-icon>
@@ -89,17 +82,14 @@
 
 </ion-content>
 
-
-<ion-footer>
-  <div class="ion-text-center">
-
+<ion-footer class="service-footer">
+  <div class="footer-content">
     <ion-button 
-      class="ion-margin" 
+      class="reserve-btn" 
       mode="ios" 
       shape="round"
       (click)="reserveService()">
       Reservar Servicio
     </ion-button>
-
   </div>
 </ion-footer>

@@ -1,9 +1,237 @@
+.history-page {
+  --background: #f7fbff;
+  font-family: 'Nunito', sans-serif;
+}
+
+/* CONTENIDO GENERAL */
+.content {
+  min-height: 100%;
+  padding: 50px 24px 100px 24px;
+  background: #f7fbff;
+  font-family: 'Nunito', sans-serif;
+}
+
+/* TÍTULO */
+.history-title {
+  margin: 0 0 24px 0;
+
+  font-family: 'Nunito', sans-serif;
+  font-size: 24px;
+  font-weight: 800;
+
+  color: #111827;
+}
+
+/* CARD */
+.history-card {
+  margin: 0 0 22px 0;
+
+  background: #ffffff;
+  border-radius: 18px;
+
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
+  border: 1.4px solid #e6edf5;
+
+  overflow: hidden;
+  font-family: 'Nunito', sans-serif;
+}
+
+/* Primera tarjeta resaltada */
+.history-card:first-of-type {
+  border: 1.8px solid #168ac0;
+  box-shadow: 0 8px 24px rgba(22, 138, 192, 0.16);
+}
+
+/* HEADER DE CARD */
+.history-card ion-card-header {
+  padding: 18px 18px 8px 18px;
+}
+
+.card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* TÍTULO DEL PEDIDO */
+.history-card ion-card-title {
+  font-family: 'Nunito', sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  color: #1f2933;
+}
+
+/* SUBTÍTULO */
+.history-card ion-card-subtitle {
+  margin-top: 5px;
+
+  font-family: 'Nunito', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: #6b7280;
+}
+
+/* ESTADO */
+.status-chip {
+  padding: 6px 12px;
+
+  background: #eaf6ff;
+  color: #168ac0;
+
+  border-radius: 20px;
+
+  font-family: 'Nunito', sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+
+  white-space: nowrap;
+}
+
+/* CONTENIDO */
+.history-card ion-card-content {
+  padding: 8px 18px 20px 18px;
+}
+
+/* RESUMEN PRINCIPAL */
+.order-main {
+  width: 100%;
+
+  margin: 10px 0 16px 0;
+  padding: 11px 12px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+
+  background: #eef8ff;
+  border-radius: 14px;
+
+  font-family: 'Nunito', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: #374151;
+}
+
+.order-main strong {
+  margin: 0 10px;
+  color: #168ac0;
+  font-weight: 800;
+}
+
+/* DETALLES DEL PEDIDO */
+.order-details {
+  margin: 0 0 18px 0;
+}
+
+.order-details p {
+  margin: 7px 0;
+
+  font-family: 'Nunito', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+
+  color: #4b5563;
+}
+
+/* ACCIONES */
+.history-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* BOTÓN RESERVAR DE NUEVO */
+.repeat-btn {
+  width: 190px;
+  height: 38px;
+
+  margin: 0 auto;
+
+  --background: #168ac0;
+  --background-hover: #168ac0;
+  --background-activated: #0f77a8;
+
+  --color: #ffffff;
+  --border-radius: 20px;
+
+  --box-shadow: 0 6px 14px rgba(22, 138, 192, 0.28);
+
+  font-family: 'Nunito', sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+
+  text-transform: none;
+}
+
+/* EMPTY STATE */
 .empty {
   text-align: center;
-  margin-top: 50px;
-  color: #888;
+  margin-top: 110px;
+
+  color: #8a8a8a;
+  font-family: 'Nunito', sans-serif;
 }
 
 .empty ion-icon {
-  font-size: 40px;
+  font-size: 48px;
+  color: #168ac0;
+  margin-bottom: 10px;
+}
+
+.empty p {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* LOADING */
+.loading-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.skeleton-card {
+  padding: 10px;
+  border: 1.3px solid #e6edf5;
+}
+
+.skeleton-card ion-card-content {
+  padding: 14px;
+}
+
+.sk-title {
+  width: 55%;
+  height: 18px;
+  border-radius: 8px;
+}
+
+.sk-subtitle {
+  width: 38%;
+  height: 12px;
+  border-radius: 8px;
+  margin-top: 10px;
+}
+
+.sk-line {
+  width: 85%;
+  height: 14px;
+  border-radius: 8px;
+  margin-top: 18px;
+}
+
+.sk-btn {
+  width: 45%;
+  height: 28px;
+  border-radius: 14px;
+  margin: 18px auto 0 auto;
+}
+
+/* TABLET */
+@media (min-width: 769px) {
+  .content {
+    max-width: 430px;
+    margin: 0 auto;
+  }
 }

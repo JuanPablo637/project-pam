@@ -1,42 +1,41 @@
-<ion-content>
+<ion-content class="profile-page">
 
   <app-header title="Perfil"></app-header>
 
-  <div class="content ion-text-center">
+  <div class="content">
 
-    <!-- AVATAR -->
-    <ion-icon class="avatar" name="person-circle-outline"></ion-icon>
+    <!-- INFO USUARIO -->
+    <div class="profile-user ion-text-center">
+      <ion-icon class="avatar" name="person-circle-outline"></ion-icon>
 
-    <!-- USER INFO -->
-    <h2>{{ user.name }}</h2>
-    <div>{{ user.email }}</div>
-
-    <br>
-
-    <!-- BOTÓN CERRAR SESIÓN -->
-    <ion-button (click)="signOut()" shape="round" color="danger">
-      Cerrar sesión
-      <ion-icon slot="end" name="log-out-outline"></ion-icon>
-    </ion-button>
-
-    <br><br>
+      <h2>{{ user.name }}</h2>
+      <p>{{ user.email }}</p>
+    </div>
 
     <!-- ACCIONES -->
-    <ion-list>
+    <section class="profile-section">
+      <h3>Acciones</h3>
 
-      <!-- REPORTAR PROBLEMA -->
-      <ion-item button (click)="reportProblem()">
-        <ion-icon name="warning-outline" slot="start"></ion-icon>
-        <ion-label>Reportar un problema</ion-label>
-      </ion-item>
+      <div class="profile-box">
 
-      <!-- ELIMINAR CUENTA -->
-      <ion-item button color="danger" (click)="deleteAccount()">
-        <ion-icon name="trash-outline" slot="start"></ion-icon>
-        <ion-label>Eliminar cuenta</ion-label>
-      </ion-item>
+        <ion-item button lines="none" (click)="reportProblem()">
+          <ion-icon name="warning-outline" slot="start"></ion-icon>
+          <ion-label>Reportar un problema</ion-label>
+        </ion-item>
 
-    </ion-list>
+        <ion-item button lines="none" (click)="deleteAccount()">
+          <ion-icon name="trash-outline" slot="start"></ion-icon>
+          <ion-label>Eliminar cuenta</ion-label>
+        </ion-item>
+
+      </div>
+    </section>
+
+    <!-- BOTÓN CERRAR SESIÓN -->
+    <ion-button class="logout-btn" (click)="signOut()" shape="round">
+      Cerrar Sesión
+      <ion-icon slot="end" name="log-out-outline"></ion-icon>
+    </ion-button>
 
   </div>
 

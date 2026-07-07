@@ -2,21 +2,24 @@
 
   <ion-toolbar class="toolbar">
 
-    <!-- IZQUIERDA -->
+    <!-- IZQUIERDA: BACK BUTTON -->
     <ion-buttons slot="start">
 
-      <ion-button>
-        <ion-icon name="notifications-outline"></ion-icon>
+      <ion-back-button *ngIf="backButton && !isModal" [defaultHref]="backButton">
+      </ion-back-button>
+
+      <ion-button *ngIf="isModal" (click)="dismissModal()">
+        <ion-icon name="close-outline"></ion-icon>
       </ion-button>
 
     </ion-buttons>
 
-    <!-- CENTRO (LOGO REAL) -->
+    <!-- CENTRO: LOGO -->
     <div class="logo-container">
       <app-logo></app-logo>
     </div>
 
-    <!-- DERECHA -->
+    <!-- DERECHA: HELP -->
     <ion-buttons slot="end">
 
       <ion-button>

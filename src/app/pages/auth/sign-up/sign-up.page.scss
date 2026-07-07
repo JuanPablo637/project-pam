@@ -1,15 +1,158 @@
-.sing-up{
-    padding: 50px;
+/* FONDO GENERAL */
+.welcome {
+  --background: none;
+
+  background-image: url('/assets/img/login-hero.png');
+  background-size: cover;
+  background-position: top center;
+  background-repeat: no-repeat;
+
+  font-family: 'Nunito', sans-serif;
 }
 
+/* CONTENEDOR */
+.content-card {
+  height: 100%;
+  font-family: 'Nunito', sans-serif;
+}
+
+/* CARD BLANCA INFERIOR */
+.card {
+  background: #ffffff;
+  border-radius: 30px 30px 0 0;
+
+  width: 100%;
+  min-height: 40%;
+
+  padding: 28px 20px 28px 20px;
+
+  border-top: 1.5px solid #e6e6e6;
+  border-left: 1.5px solid #e6e6e6;
+  border-right: 1.5px solid #e6e6e6;
+
+  box-shadow: 0px -5px 25px rgba(0, 0, 0, 0.12);
+
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  z-index: 2;
+
+  font-family: 'Nunito', sans-serif;
+}
+
+/* CARD ESPECIAL PARA REGISTRO */
+.card-signup {
+  min-height: 50%;
+  padding-top: 34px;
+}
+
+/* FORMULARIO */
+.form-login {
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 10px;
+
+  font-family: 'Nunito', sans-serif;
+}
+
+/* TÍTULO */
+.title-login {
+  text-align: center;
+  margin: 0 0 28px 0;
+}
+
+.title-login h2 {
+  font-family: 'Nunito', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: #1f2933;
+  margin: 0;
+}
+
+/* INPUTS DEL CUSTOM INPUT */
+::ng-deep app-custom-input ion-item {
+  --background: #ffffff;
+  --inner-border-width: 0;
+  --border-width: 0;
+
+  width: 88%;
+  min-height: 54px;
+
+  margin: 0 auto 12px auto;
+
+  border: 1.4px solid #d8d8d8;
+  border-radius: 12px;
+
+  box-shadow: none;
+  font-family: 'Nunito', sans-serif;
+}
+
+/* ICONOS DE INPUT */
+::ng-deep app-custom-input ion-icon {
+  color: #2f80ed;
+  font-size: 22px;
+}
+
+/* TEXTO INPUT */
+::ng-deep app-custom-input ion-input {
+  font-family: 'Nunito', sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  color: #2f2f2f;
+}
+
+/* VALIDACIONES */
+.validators {
+  width: 88%;
+  margin: -6px auto 10px auto;
+
+  text-align: left;
+  font-family: 'Nunito', sans-serif;
+  font-size: 12px;
+  color: #e74c3c;
+}
+
+/* BOTONES GENERALES */
 ion-button {
-    width: 170px;
+  font-family: 'Nunito', sans-serif;
+  text-transform: none;
 }
 
-@media (min-width: 769px){
+/* BOTÓN REGÍSTRATE */
+.btn-register {
+  width: 180px;
+  height: 44px;
 
-    form{
-        width: 500px;
-        padding:  50px 10px;
-    }
-}   
+  margin: 24px auto 0 auto;
+
+  --background: #ffffff;
+  --background-activated: #1f6fd6;
+  --background-hover: #2f80ed;
+
+  --color: #020202;
+  --border-radius: 24px;
+  --box-shadow: 0px 6px 14px rgba(47, 128, 237, 0.35);
+
+  font-family: 'Nunito', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* BOTÓN DESACTIVADO */
+.btn-register[disabled] {
+  opacity: 0.55;
+}
+
+/* RESPONSIVE */
+@media (min-width: 769px) {
+  .card {
+    width: 500px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 30px 30px 0 0;
+  }
+
+  .form-login {
+    padding: 0 20px;
+  }
+}

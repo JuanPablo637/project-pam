@@ -10,6 +10,10 @@ const routes: Routes = [
   },  {
     path: 'sign-up',
     loadChildren: () => import('./sign-up/sign-up.module').then( m => m.SignUpPageModule)
+  },
+  {
+    path: 'welcome-login',
+    loadChildren: () => import('./welcome-login/welcome-login.module').then( m => m.WelcomeLoginPageModule)
   }
 
 ];

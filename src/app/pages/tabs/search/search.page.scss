@@ -1,0 +1,253 @@
+.services-page {
+  --background: none;
+
+  background-image: url('/assets/img/login-hero.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  font-family: 'Nunito', sans-serif;
+}
+
+/* CONTENIDO */
+.content {
+  min-height: 100%;
+  padding: 50px 34px 90px 34px;
+
+  background: rgba(255, 255, 255, 0.42);
+  backdrop-filter: blur(1px);
+  -webkit-backdrop-filter: blur(1px);
+
+  font-family: 'Nunito', sans-serif;
+}
+
+/* BUSCADOR */
+.search-service {
+  padding: 0;
+  margin: 0 auto 8px auto;
+  width: 100%;
+
+  --background: #ffffff;
+  --color: #111111;
+  --placeholder-color: #a7a7a7;
+  --icon-color: #111111;
+  --clear-button-color: #111111;
+
+  --border-radius: 24px;
+  --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+
+  font-family: 'Nunito', sans-serif;
+}
+
+.search-service::part(container) {
+  height: 44px;
+}
+
+/* DETECTAR UBICACIÓN */
+.detect-location {
+  text-align: center;
+  margin: 8px 0 16px 0;
+
+  font-family: 'Nunito', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+
+  color: #168ac0;
+  text-decoration: underline;
+}
+
+/* TÍTULO */
+.page-title {
+  margin: 0 0 14px 0;
+
+  font-family: 'Nunito', sans-serif;
+  font-size: 23px;
+  font-weight: 800;
+
+  color: #111111;
+  text-decoration: underline;
+}
+
+/* SUBTÍTULO */
+.page-subtitle {
+  margin: 0 0 18px 0;
+
+  font-family: 'Nunito', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+
+  color: #333333;
+}
+
+/* GRID 2 COLUMNAS */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px 12px;
+}
+
+/* CARD */
+.service-card {
+  min-height: 165px;
+  padding: 12px 8px 10px 8px;
+
+  background: #2f9ed0;
+  border-radius: 6px;
+
+  text-align: center;
+
+  box-shadow: 0 5px 12px rgba(47, 158, 208, 0.30);
+
+  cursor: pointer;
+  transition: 0.2s ease;
+
+  font-family: 'Nunito', sans-serif;
+}
+
+.service-card:hover {
+  transform: translateY(-2px);
+  background: #238fbe;
+}
+
+/* CÍRCULO DE IMAGEN */
+.service-icon {
+  width: 60px;
+  height: 60px;
+
+  margin: 0 auto 9px auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #ffffff;
+  border-radius: 50%;
+
+  overflow: hidden;
+
+  border: 2px solid rgba(255, 255, 255, 0.95);
+}
+
+/* IMAGEN DENTRO DEL CÍRCULO */
+.service-icon img {
+  width: 46px;
+  height: 46px;
+  object-fit: contain;
+}
+
+/* ICONO SI NO HAY IMAGEN */
+.service-icon ion-icon {
+  font-size: 32px;
+  color: #2f9ed0;
+}
+
+/* NOMBRE */
+.service-card h3 {
+  margin: 0 0 5px 0;
+
+  font-family: 'Nunito', sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+
+  color: #ffffff;
+  line-height: 1.15;
+}
+
+/* DESCRIPCIÓN */
+.service-card p {
+  margin: 0 0 8px 0;
+
+  font-family: 'Nunito', sans-serif;
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.25;
+
+  color: rgba(255, 255, 255, 0.90);
+}
+
+/* TAGS */
+.tags {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px;
+
+  margin-bottom: 7px;
+}
+
+.tags span {
+  padding: 2px 6px;
+
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+
+  border-radius: 3px;
+
+  font-family: 'Nunito', sans-serif;
+  font-size: 8px;
+  font-weight: 700;
+
+  color: #ffffff;
+  text-transform: uppercase;
+}
+
+/* PRECIO */
+.service-card small {
+  display: block;
+
+  width: fit-content;
+  max-width: 85%;
+
+  margin: 0 auto;
+  padding: 4px 7px;
+
+  background: #ffffff;
+  border-radius: 3px;
+
+  font-family: 'Nunito', sans-serif;
+  font-size: 7.5px;
+  font-weight: 700;
+  line-height: 1.2;
+
+  color: #2f9ed0;
+}
+
+/* SIN RESULTADOS */
+.empty-search {
+  text-align: center;
+  margin-top: 45px;
+
+  font-family: 'Nunito', sans-serif;
+  color: #777777;
+}
+
+.empty-search ion-icon {
+  font-size: 42px;
+  color: #2f9ed0;
+  margin-bottom: 8px;
+}
+
+.empty-search p {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* BOTÓN VER TODAS */
+.all-services-btn {
+  --color: #2f9ed0;
+  --border-color: #2f9ed0;
+  --border-radius: 20px;
+
+  font-family: 'Nunito', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: none;
+}
+
+/* TABLET */
+@media (min-width: 769px) {
+  .content {
+    max-width: 430px;
+    margin: 0 auto;
+  }
+}

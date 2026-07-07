@@ -1,4 +1,4 @@
-<ion-content>
+<ion-content class="services-page">
 
   <app-header title="Servicios" [backButton]="'/tabs/home'">
   </app-header>
@@ -6,33 +6,43 @@
   <div class="content">
 
     <!-- Buscador -->
-    <ion-searchbar placeholder="Buscar dirección">
+    <ion-searchbar
+      class="search-service"
+      placeholder="Buscar servicio"
+      [(ngModel)]="searchText"
+      (ionInput)="filterServices()">
     </ion-searchbar>
 
-    <p class="detect-location">
-      Detectar mi ubicación
-    </p>
-
     <!-- Título según si viene una categoría o no -->
-    <h2 *ngIf="category">
+    <h2 class="page-title" *ngIf="category">
       {{ category }}
     </h2>
 
-    <h2 *ngIf="!category">
-      Precio
-    </h2>
 
-    <p>
+    <p class="page-subtitle">
       Selecciona el tipo de servicio que deseas reservar.
     </p>
 
-    <!-- Servicios en miniatura -->
-    <div class="services-grid">
+    <!-- Servicios -->
+    <div class="services-grid" *ngIf="filteredServices.length > 0">
 
-      <div class="service-card" *ngFor="let service of filteredServices" (click)="selectService(service)">
+      <div
+        class="service-card"
+        *ngFor="let service of filteredServices"
+        (click)="selectService(service)">
 
         <div class="service-icon">
-          <ion-icon [name]="service.icon"></ion-icon>
+
+          <img
+            *ngIf="service.image"
+            [src]="service.image"
+            [alt]="service.name">
+
+          <ion-icon
+            *ngIf="!service.image"
+            [name]="service.icon">
+          </ion-icon>
+
         </div>
 
         <h3>{{ service.name }}</h3>
@@ -54,17 +64,26 @@
       </div>
 
     </div>
+
+    <!-- Mensaje cuando no encuentra servicios -->
+    <div class="empty-search" *ngIf="filteredServices.length === 0">
+      <ion-icon name="search-outline"></ion-icon>
+      <p>No se encontraron servicios relacionados.</p>
+    </div>
+
     <!-- Botón para ver todos los servicios -->
     <div class="ion-text-center ion-margin-top" *ngIf="category">
 
-      <ion-button fill="outline" shape="round" mode="ios" (click)="showAllServices()">
+      <ion-button
+        class="all-services-btn"
+        fill="outline"
+        shape="round"
+        mode="ios"
+        (click)="showAllServices()">
         Ver todas las categorías
       </ion-button>
 
     </div>
-
-
-
 
   </div>
 

@@ -1,0 +1,157 @@
+.service-modal {
+  --background: #f5f8fb;
+
+  font-family: 'Nunito', sans-serif;
+}
+
+/* PARTE SUPERIOR */
+.service-hero {
+  background: linear-gradient(180deg, #eaf7ff 0%, #f7fbff 100%);
+  padding: 32px 22px 28px 22px;
+  text-align: center;
+
+  border-radius: 0 0 30px 30px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+}
+
+.service-icon {
+  width: 82px;
+  height: 82px;
+
+  margin: 0 auto 16px auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: rgba(47, 128, 237, 0.10);
+  border: 1.5px solid rgba(47, 128, 237, 0.18);
+  border-radius: 50%;
+
+  box-shadow: 0 8px 18px rgba(47, 128, 237, 0.15);
+}
+
+.service-icon ion-icon {
+  font-size: 46px;
+  color: #168ac0;
+}
+
+.service-hero h2 {
+  margin: 0 0 10px 0;
+
+  font-family: 'Nunito', sans-serif;
+  font-size: 24px;
+  font-weight: 800;
+  color: #1f2933;
+}
+
+.service-hero p {
+  margin: 0 auto;
+
+  max-width: 340px;
+
+  font-family: 'Nunito', sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.5;
+
+  color: #4b5563;
+}
+
+/* TÍTULOS DE SECCIÓN */
+.item-header {
+  --background: transparent;
+  --padding-start: 22px;
+  --inner-padding-end: 22px;
+
+  margin-top: 18px;
+}
+
+.item-header ion-label {
+  font-family: 'Nunito', sans-serif;
+  font-size: 16px;
+  font-weight: 800;
+  color: #1f2933;
+}
+
+/* LISTAS */
+.info-list {
+  background: transparent;
+  padding: 0 16px;
+}
+
+.info-list ion-item {
+  --background: #ffffff;
+  --border-radius: 16px;
+  --padding-start: 16px;
+  --inner-padding-end: 16px;
+  --min-height: 60px;
+
+  margin-bottom: 10px;
+
+  border: 1px solid #e8edf3;
+  border-radius: 16px;
+
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+.info-list ion-icon {
+  font-size: 23px;
+  margin-right: 12px;
+}
+
+.info-list ion-label {
+  font-family: 'Nunito', sans-serif;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #2f2f2f;
+  line-height: 1.4;
+}
+
+/* FOOTER */
+.service-footer {
+  background: #ffffff;
+  box-shadow: 0 -6px 18px rgba(0, 0, 0, 0.08);
+}
+
+.footer-content {
+  padding: 14px 20px 22px 20px;
+  text-align: center;
+}
+
+/* BOTÓN RESERVAR */
+.reserve-btn {
+  width: 70%;
+  height: 48px;
+
+  --background: #ffffff;
+  --background-hover: #2f80ed;
+  --background-activated: #1f6fd6;
+
+  --color: #000000;
+  --border-radius: 24px;
+
+  --box-shadow: 0 8px 18px rgba(47, 128, 237, 0.35);
+
+  font-family: 'Nunito', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+
+  text-transform: none;
+}
+
+/* TABLET */
+@media (min-width: 769px) {
+  .service-hero {
+    padding-top: 38px;
+  }
+
+  .info-list {
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  .reserve-btn {
+    max-width: 280px;
+  }
+}

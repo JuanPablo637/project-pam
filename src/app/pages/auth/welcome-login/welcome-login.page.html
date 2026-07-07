@@ -1,0 +1,56 @@
+<ion-content class="welcome">
+
+  <header class="logo">
+    <img src="assets/icon/suavitel.png" />
+  </header>
+
+  <ion-content class="content-card">
+    <div class="card">
+
+
+      <div class="title-login">
+        <h2>Inicia sesión o crea una cuenta</h2>
+      </div>
+      <ion-button expand="block" fill="clear" class="social-btn google">
+        <img class="social-logo" src="assets/icon/google.png" alt="Google">
+        <span>Continua con Google</span>
+      </ion-button>
+
+      <ion-button expand="block" fill="clear" class="social-btn apple">
+        <ion-icon slot="start" name="logo-apple"></ion-icon>
+        <span>Continua con Apple</span>
+      </ion-button>
+
+      <ion-button expand="block" fill="clear" class="social-btn facebook">
+        <ion-icon slot="start" name="logo-facebook"></ion-icon>
+        <span>Continua con Facebook</span>
+      </ion-button>
+
+      <ion-button routerLink="/auth" expand="block" fill="clear" class="social-btn email">
+        <ion-icon slot="start" name="mail"></ion-icon>
+        <span>Continua con Email</span>
+      </ion-button>
+
+      <div class="or-line">
+        <span></span>
+        <p>o</p>
+        <span></span>
+      </div>
+
+
+      <ion-button routerLink="/auth/sign-up" expand="block" fill="clear" class="social-btn email">
+        <ion-icon slot="start" name="mail"></ion-icon>
+        <span>Crear cuenta</span>
+      </ion-button>
+
+
+      <p class="guest1">
+        Al continuar, aceptas nuestro
+        <a href="#">Términos y Condiciones</a>
+        y
+        <a href="#">Política de privacidad.</a>
+      </p>
+
+    </div>
+  </ion-content>
+</ion-content>
